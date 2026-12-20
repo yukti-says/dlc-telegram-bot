@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 
 # ---------- Settings you can change ----------
-START_DATE = date(2026, 12, 21)  # day 1 of posting; row 1 of each CSV posts on this date
+START_DATE = date(2026, 12, 20)  # day 1 of posting; row 1 of each CSV posts on this date
 IST = timezone(timedelta(hours=5, minutes=30))
 CONTENT_DIR = Path(__file__).parent / "content"
 # ---------------------------------------------
