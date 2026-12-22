@@ -1,12 +1,10 @@
 name: Telegram daily posts
 
+# Posts are triggered on time by cron-job.org (8:05 AM, 1:05 PM, 7:05 PM IST)
+# through GitHub's workflow_dispatch API. GitHub's own schedule was removed
+# because it ran hours late. You can also run it by hand from the Actions tab.
 on:
-  schedule:
-    # GitHub uses UTC time. India (IST) = UTC + 5:30
-    - cron: "35 2 * * *"    # 8:05 AM IST  -> morning   (Word of the Day)
-    - cron: "35 7 * * *"    # 1:05 PM IST  -> afternoon (Quiz)
-    - cron: "35 13 * * *"   # 7:05 PM IST  -> evening   (Common Mistake)
-  workflow_dispatch:         # lets you run it by hand from the Actions tab
+  workflow_dispatch:
     inputs:
       slot:
         description: "Which post to send"
@@ -27,21 +25,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Work out which slot to post
-        id: slot
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "35 2 * * *" ]; then
-            echo "slot=morning" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "35 7 * * *" ]; then
-            echo "slot=afternoon" >> "$GITHUB_OUTPUT"
-          else
-            echo "slot=evening" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Send post
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
-        run: python bot.py --slot ${{ steps.slot.outputs.slot }}
+        run: python bot.py --slot ${{ inputs.slot }}
