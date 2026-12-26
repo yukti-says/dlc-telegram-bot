@@ -1,8 +1,15 @@
-question,option_a,option_b,option_c,option_d,correct,explanation
-Choose the correct sentence:,She don't like coffee.,She doesn't likes coffee.,She doesn't like coffee.,She not like coffee.,C,"With he/she/it, use 'doesn't' + base verb (like, not likes)."
-What is the synonym of 'Huge'?,Tiny,Enormous,Narrow,Weak,B,'Enormous' means very large - same as 'huge'.
-Fill in the blank: I have been living here ___ 2020.,for,since,from,at,B,Use 'since' with a starting point in time (2020) and 'for' with a duration (5 years).
-What is the antonym of 'Ancient'?,Old,Historic,Modern,Ruined,C,'Ancient' means very old; its opposite is 'modern'.
-Choose the correct spelling:,Recieve,Receive,Receeve,Riceive,B,"Remember: 'i' before 'e', except after 'c' - receive."
-Fill in the blank: He is good ___ English.,in,at,on,with,B,We say 'good at' a subject or skill.
-What does 'Break the ice' mean?,To break something cold,To start a conversation in an awkward situation,To stop being friends,To win a competition,B,'Break the ice' means to make people feel comfortable and start talking.
+question,option_a,option_b,option_c,option_d,correct,explanation,topic
+Choose the correct sentence:,She don't like coffee.,She doesn't likes coffee.,She doesn't like coffee.,She not like coffee.,C,"With he/she/it, use 'doesn't' + base verb (like, not likes).",
+What is the synonym of 'Huge'?,Tiny,Enormous,Narrow,Weak,B,'Enormous' means very large - same as 'huge'.,
+Fill in the blank: I have been living here ___ 2020.,for,since,from,at,B,Use 'since' with a starting point in time (2020) and 'for' with a duration (5 years).,
+What is the antonym of 'Ancient'?,Old,Historic,Modern,Ruined,C,'Ancient' means very old; its opposite is 'modern'.,
+Choose the correct spelling:,Recieve,Receive,Receeve,Riceive,B,"Remember: 'i' before 'e', except after 'c' - receive.",
+Fill in the blank: He is good ___ English.,in,at,on,with,B,We say 'good at' a subject or skill.,
+What does 'Break the ice' mean?,To break something cold,To start a conversation in an awkward situation,To stop being friends,To win a competition,B,'Break the ice' means to make people feel comfortable and start talking.,
+One who cannot be corrected or reformed:,Invincible,Incorrigible,Infallible,Indelible,B,"Incorrigible = cannot be corrected. Invincible = cannot be defeated, Infallible = never wrong, Indelible = cannot be erased.",One Word Substitution
+What does the idiom 'to beat around the bush' mean?,To work very hard,To avoid talking about the main point,To search everywhere,To punish someone,B,"'Beat around the bush' = to avoid the main topic. Example: Stop beating around the bush and tell me the result!",Idioms & Phrases
+Choose the correctly spelt word:,Acommodate,Accomodate,Accommodate,Acomodate,C,"Accommodate has double C and double M: a-cc-o-mm-odate. One of the most common spelling questions in SSC.",Spelling
+Choose the antonym of 'Scarce':,Rare,Abundant,Limited,Meagre,B,"Scarce = not enough. Its opposite is Abundant = more than enough (our Word of the Day on 27 Dec!). Rare, limited and meagre are synonyms.",Antonyms
+Neither the teacher nor the students ___ present.,was,were,is,has been,B,"With neither...nor / either...or, the verb agrees with the nearer subject. 'Students' is plural, so 'were'.",Subject-Verb Agreement
+Change into passive voice: The cat killed the rat.,The rat is killed by the cat.,The rat was killed by the cat.,The rat had been killed by the cat.,The rat was being killed by the cat.,B,"Simple past active (killed) becomes was/were + V3 in passive: The rat was killed by the cat.",Active-Passive Voice
+"Change into indirect speech: He said, ""I am tired.""",He said that he is tired.,He said that he was tired.,He said that I was tired.,He said that he had been tired.,B,"Reporting verb 'said' is in past tense, so 'am' becomes 'was' and 'I' becomes 'he'.",Direct-Indirect Speech
