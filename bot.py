@@ -62,6 +62,14 @@ def e(text):
 
 # ---------- Building each type of post ----------
 
+def val(row, key):
+    """Get a column value safely (older rows may not have the newer columns)."""
+    return (row.get(key) or "").strip()
+
+
+DLC_LINK = "📲 Learn vocabulary the story way with DLC: dlcthelearningclub.in"
+
+
 def build_word_post(row):
     lines = [
         "🌅 <b>Word of the Day</b>",
@@ -69,12 +77,24 @@ def build_word_post(row):
         f"📖 <b>{e(row['word'])}</b> <i>({e(row['part_of_speech'])})</i>",
         f"➡️ Meaning: {e(row['meaning'])}",
         f"🇮🇳 Hindi: {e(row['hindi'])}",
-        "",
-        f"✍️ Example: <i>{e(row['example'])}</i>",
     ]
-    if (row.get("tip") or "").strip():
-        lines += ["", f"💡 Tip: {e(row['tip'])}"]
-    lines += ["", "Use this word in a sentence in the comments! 👇", "#WordOfTheDay #DLCEnglish"]
+    if val(row, "synonyms"):
+        lines.append(f"✅ Synonyms: {e(val(row, 'synonyms'))}")
+    if val(row, "antonyms"):
+        lines.append(f"❌ Antonyms: {e(val(row, 'antonyms'))}")
+    lines += ["", f"✍️ Example: <i>{e(row['example'])}</i>"]
+    if val(row, "memory_trick"):
+        lines += ["", f"🧠 Yaad rakhne ki trick: {e(val(row, 'memory_trick'))}"]
+    if val(row, "tip"):
+        lines += ["", f"💡 Tip: {e(val(row, 'tip'))}"]
+    if val(row, "exams"):
+        lines += ["", f"🎯 Useful for: {e(val(row, 'exams'))}"]
+    lines += [
+        "",
+        "Use this word in a sentence in the comments! 👇",
+        DLC_LINK,
+        "#WordOfTheDay #SSCEnglish #DLCEnglish",
+    ]
     return "\n".join(lines)
 
 
@@ -84,7 +104,8 @@ def build_quiz(row):
     correct_index = "ABCD".index(letter)
     if correct_index >= len(options):
         sys.exit(f"ERROR: correct answer {letter} has no matching option: {row['question']}")
-    question = "🧠 Quiz: " + row["question"].strip()
+    topic = val(row, "topic")
+    question = ("🧠 Quiz [" + topic + "]: " if topic else "🧠 Quiz: ") + row["question"].strip()
     explanation = row["explanation"].strip()
     # Telegram limits: question 300 chars, each option 100, explanation 200
     if len(question) > 300 or len(explanation) > 200 or any(len(o) > 100 for o in options):
@@ -99,15 +120,16 @@ def build_quiz(row):
 
 def build_mistake_post(row):
     lines = [
-        "🌙 <b>Common Mistake</b>",
+        "🌙 <b>Common Mistake</b> (Error Spotting practice)",
         "",
         f"❌ Wrong: <s>{e(row['wrong'])}</s>",
         f"✅ Right: <b>{e(row['right'])}</b>",
         "",
-        f"📝 Why: {e(row['explanation'])}",
+        f"📝 Rule: {e(row['explanation'])}",
         "",
+        "🎯 Error Spotting and Sentence Improvement come in SSC, Bank and Railway exams.",
         "Did you make this mistake too? 😄",
-        "#SpokenEnglish #DLCEnglish",
+        "#ErrorSpotting #SpokenEnglish #DLCEnglish",
     ]
     return "\n".join(lines)
 
